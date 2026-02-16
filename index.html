@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2882221429537714"
-     crossorigin="anonymous"></script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>馬年吉祥紅包計算機 (雲端同步+廣告版)</title>
+    <title>馬年吉祥紅包計算機 (雲端版)</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
@@ -18,7 +14,7 @@
             --text-color: #333;
             --bg-color: #fce4ec;
             --btn-blue: #1976d2;
-            --ad-bg: #fff;
+            --btn-google: #fff;
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -30,23 +26,16 @@
             padding: 10px;
             color: var(--text-color);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
             min-height: 100vh;
+            padding-bottom: 60px;
         }
 
-        /* 版面配置 Wrapper：用來包住主程式和廣告 */
-        .main-layout {
-            display: flex;
-            gap: 20px;
-            width: 100%;
-            max-width: 1300px; /* 加寬以容納廣告 */
-            align-items: flex-start;
-        }
-
-        /* 主程式容器 */
         .container {
             background: white;
-            flex: 1; /* 佔據剩餘空間 */
+            width: 100%;
+            max-width: 1000px;
             border-radius: 20px;
             box-shadow: 0 4px 20px rgba(183, 28, 28, 0.15);
             overflow: hidden;
@@ -57,49 +46,6 @@
             min-height: 90vh;
         }
 
-        /* --- 廣告側邊欄樣式 --- */
-        .ad-sidebar {
-            width: 300px; /* 標準廣告寬度 */
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            position: sticky; /* 讓廣告跟著捲動 */
-            top: 10px;
-        }
-
-        .ad-slot {
-            background: var(--ad-bg);
-            border: 1px dashed #ccc;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: relative;
-        }
-
-        /* 預設廣告佔位樣式 (您之後貼入 AdSense 代碼後可移除 .ad-placeholder 相關樣式) */
-        .ad-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
-            color: #e65100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-        }
-        .ad-text { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
-        .ad-sub { font-size: 0.8rem; opacity: 0.7; }
-
-        /* 兩種廣告尺寸 */
-        .ad-rect { height: 250px; } /* 方形廣告 */
-        .ad-tall { height: 600px; } /* 直式長廣告 */
-
-        /* --- 原有樣式保持不變 --- */
         .header {
             background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
             color: white;
@@ -112,6 +58,7 @@
         .header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 2px; }
         .header p { margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem; color: var(--gold); }
 
+        /* 使用者資訊區 */
         .user-status {
             position: absolute;
             top: 10px;
@@ -128,6 +75,7 @@
         .user-avatar { width: 24px; height: 24px; border-radius: 50%; border: 1px solid white; }
         .btn-logout { background: none; border: 1px solid rgba(255,255,255,0.5); color: white; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; }
 
+        /* 控制面板 */
         .controls-panel {
             background: #fff;
             padding: 15px;
@@ -138,8 +86,21 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
-        .control-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-        .control-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
         select, button, input[type="date"], input[type="text"] {
             padding: 10px 10px;
@@ -150,10 +111,25 @@
             background: white;
         }
         
-        input[type="date"] { font-family: inherit; min-width: 140px; }
+        input[type="date"] {
+            font-family: inherit;
+            min-width: 140px; 
+        }
+
         select:focus, input:focus { border-color: var(--primary-red); }
 
-        .btn { border: none; cursor: pointer; font-weight: bold; color: white; transition: transform 0.1s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 14px; }
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 14px;
+        }
         .btn:active { transform: scale(0.96); }
         .btn-add { background: var(--primary-red); box-shadow: 0 2px 5px rgba(211, 47, 47, 0.4); }
         .btn-pdf { background: var(--gold); color: #5d4037; }
@@ -161,18 +137,48 @@
         .btn-del-sel { background: #5d4037; font-size: 12px; }
         .btn-clear { background: #efefef; color: #666; font-size: 12px; }
         
-        .btn-google { background: white; color: #444; border: 1px solid #ddd; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 8px; }
+        /* Google 登入按鈕 */
+        .btn-google {
+            background: white;
+            color: #444;
+            border: 1px solid #ddd;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
         .google-icon { width: 18px; height: 18px; }
 
-        .cloud-status { font-size: 12px; color: #666; margin-left: 5px; display: flex; align-items: center; gap: 4px; }
+        /* 雲端狀態指示燈 */
+        .cloud-status {
+            font-size: 12px;
+            color: #666;
+            margin-left: 5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
         .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; }
         .status-dot.online { background: #4caf50; box-shadow: 0 0 4px #4caf50; }
         .status-dot.syncing { background: #2196f3; animation: pulse 1s infinite; }
+
         @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
 
+        /* 隱藏檔案輸入框 */
         #fileInput { display: none; }
+
         .list-area { flex: 1; padding: 15px; background: #fafafa; overflow-y: auto; }
-        .group-header { background: var(--light-gold); color: #8d6e63; padding: 8px 12px; margin: 15px 0 5px 0; border-radius: 6px; font-weight: bold; font-size: 1rem; border-left: 5px solid var(--gold); }
+
+        .group-header {
+            background: var(--light-gold);
+            color: #8d6e63;
+            padding: 8px 12px;
+            margin: 15px 0 5px 0;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-left: 5px solid var(--gold);
+        }
 
         .envelope-row {
             display: grid;
@@ -194,34 +200,42 @@
         .sub-inputs { display: flex; gap: 5px; }
         .hidden { display: none !important; }
 
-        .amount-input { width: 100%; font-size: 1.2rem; color: var(--primary-red); font-weight: bold; text-align: right; border: 1px solid #ffebee; background: #fffafa; padding: 8px; }
+        .amount-input {
+            width: 100%;
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            text-align: right;
+            border: 1px solid #ffebee;
+            background: #fffafa;
+            padding: 8px;
+        }
+
         .move-controls { display: flex; flex-direction: column; gap: 2px; }
         .btn-move { background: #f5f5f5; border: 1px solid #ddd; padding: 2px; cursor: pointer; font-size: 10px; border-radius: 4px; color: #555; height: 20px; }
         .drag-handle { cursor: grab; color: #ccc; font-size: 20px; text-align: center; display: none; }
         .btn-delete-row { background: transparent; color: #999; font-size: 20px; border: none; cursor: pointer; }
         .btn-delete-row:hover { color: var(--primary-red); }
 
-        .footer-stats { background: var(--light-gold); padding: 20px; border-top: 2px dashed #ffe082; display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; }
+        .footer-stats {
+            background: var(--light-gold);
+            padding: 20px;
+            border-top: 2px dashed #ffe082;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
         .total-amount { color: var(--primary-red); font-size: 1.8rem; font-weight: bold; }
         .brand-footer { text-align: center; padding: 15px; background: #333; color: #ffb300; font-size: 0.9rem; margin-top: auto; }
 
-        /* 手機 RWD 優化 */
-        @media (max-width: 900px) {
-            .main-layout {
-                flex-direction: column; /* 手機版改為垂直排列 */
-                align-items: center;
-            }
-            .ad-sidebar {
-                width: 100%;
-                order: 2; /* 廣告放到下面 */
-                position: static; /* 手機版取消 Sticky */
-            }
-            .container { width: 100%; order: 1; }
-            .ad-rect, .ad-tall { height: 250px; } /* 手機版廣告統一高度 */
-        }
-
         @media (max-width: 768px) {
-            .envelope-row { grid-template-columns: 30px 1fr 40px; grid-template-rows: auto auto auto; padding: 15px; gap: 8px; }
+            .envelope-row {
+                grid-template-columns: 30px 1fr 40px; 
+                grid-template-rows: auto auto auto;
+                padding: 15px; gap: 8px;
+            }
             .envelope-row > input[type="checkbox"] { grid-row: 1 / span 3; align-self: flex-start; margin-top: 5px; transform: scale(1.3); }
             .btn-delete-row { grid-row: 1 / span 1; grid-column: 3; align-self: flex-start; }
             .move-controls { grid-row: 2 / span 2; grid-column: 3; justify-content: center; }
@@ -230,7 +244,7 @@
             .identity-block { grid-column: 2; grid-row: 2; }
             .amount-input { grid-column: 2; grid-row: 3; margin-top: 5px; }
             .drag-handle { display: none; }
-            .user-status { top: auto; bottom: 10px; right: 10px; font-size: 0.7rem; }
+            .user-status { top: auto; bottom: 10px; right: 10px; font-size: 0.7rem; } /* 手機版位置調整 */
         }
         
         @media (min-width: 769px) {
@@ -241,101 +255,87 @@
 </head>
 <body>
 
-<div class="main-layout">
-    
-    <div class="container" id="app-root">
-        <div class="header">
-            <h1>🧧 馬年吉祥紅包助手</h1>
-            <p>馬到成功 · 親友團圓 · 雲端同步</p>
-            
-            <div id="user-status-area" class="user-status hidden">
-                <img id="user-img" class="user-avatar" src="" alt="user">
-                <span id="user-name"></span>
-                <button class="btn-logout" id="btn-logout">登出</button>
-            </div>
-        </div>
-
-        <input type="file" id="fileInput" accept=".json" onchange="window.importFile(event)">
-
-        <div class="controls-panel" data-html2pdf-ignore="true">
-            <div class="control-row">
-                <div class="control-group">
-                    <button class="btn btn-add" onclick="window.addNewRow()">+ 新增</button>
-                    <button class="btn btn-del-sel" onclick="window.deleteSelected()">刪選取</button>
-                    <button class="btn btn-clear" onclick="window.clearAll()">清空</button>
-                    <button class="btn btn-data" onclick="window.exportBackup()">📤 匯出</button>
-                    <button class="btn btn-data" onclick="document.getElementById('fileInput').click()">📥 載入</button>
-                </div>
-                <div class="control-group">
-                    <button class="btn btn-google" id="btn-login">
-                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="google-icon">
-                        Google 登入同步
-                    </button>
-                    <div class="cloud-status">
-                        <span class="status-dot" id="cloud-dot"></span>
-                        <span id="cloud-text">本機模式</span>
-                    </div>
-                </div>
-            </div>
-            <div class="control-row">
-                 <div class="control-group">
-                    <button class="btn btn-pdf" onclick="window.exportPDF()">📥 輸出 PDF</button>
-                </div>
-                <div class="control-group">
-                    <label>排序：</label>
-                    <select id="sortType" onchange="window.renderList()">
-                        <option value="custom">自訂排序</option>
-                        <option value="closeness">依親疏關係</option>
-                        <option value="date">依日期</option>
-                    </select>
-                    <label style="margin-left:5px;">
-                        <input type="checkbox" id="groupToggle" onchange="window.renderList()"> 分組
-                    </label>
-                </div>
-            </div>
-        </div>
-
-        <div class="list-area" id="list-container"></div>
-
-        <div class="footer-stats">
-            <div>總金額合計</div>
-            <div class="total-amount">NT$ <span id="grand-total">0</span></div>
-        </div>
-
-        <div class="brand-footer">
-            Google Gemini 祝您春節愉快 Power by Gemini
+<div class="container" id="app-root">
+    <div class="header">
+        <h1>🧧 馬年吉祥紅包助手</h1>
+        <p>馬到成功 · 親友團圓 · 雲端同步</p>
+        
+        <div id="user-status-area" class="user-status hidden">
+            <img id="user-img" class="user-avatar" src="" alt="user">
+            <span id="user-name"></span>
+            <button class="btn-logout" id="btn-logout">登出</button>
         </div>
     </div>
 
-    <aside class="ad-sidebar" data-html2pdf-ignore="true">
-        <div class="ad-slot ad-rect">
-            <div class="ad-placeholder">
-                <div class="ad-text">🧧 招財進寶</div>
-                <div class="ad-sub">廣告贊助區域</div>
-                </div>
-        </div>
+    <input type="file" id="fileInput" accept=".json" onchange="window.importFile(event)">
 
-        <div class="ad-slot ad-tall">
-            <div class="ad-placeholder">
-                <div class="ad-text">🐍 蛇年大吉</div>
-                <div class="ad-sub">在此展示您的廣告</div>
+    <div class="controls-panel" data-html2pdf-ignore="true">
+        <div class="control-row">
+            <div class="control-group">
+                <button class="btn btn-add" onclick="window.addNewRow()">+ 新增</button>
+                <button class="btn btn-del-sel" onclick="window.deleteSelected()">刪選取</button>
+                <button class="btn btn-clear" onclick="window.clearAll()">清空</button>
+                
+                <button class="btn btn-data" onclick="window.exportBackup()">📤 匯出</button>
+                <button class="btn btn-data" onclick="document.getElementById('fileInput').click()">📥 載入</button>
+            </div>
+            <div class="control-group">
+                <button class="btn btn-google" id="btn-login">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="google-icon">
+                    Google 登入同步
+                </button>
+                <div class="cloud-status">
+                    <span class="status-dot" id="cloud-dot"></span>
+                    <span id="cloud-text">本機模式</span>
                 </div>
+            </div>
         </div>
-    </aside>
+        <div class="control-row">
+             <div class="control-group">
+                <button class="btn btn-pdf" onclick="window.exportPDF()">📥 輸出 PDF</button>
+            </div>
+            <div class="control-group">
+                <label>排序：</label>
+                <select id="sortType" onchange="window.renderList()">
+                    <option value="custom">自訂排序</option>
+                    <option value="closeness">依親疏關係</option>
+                    <option value="date">依日期</option>
+                </select>
+                <label style="margin-left:5px;">
+                    <input type="checkbox" id="groupToggle" onchange="window.renderList()"> 分組
+                </label>
+            </div>
+        </div>
+    </div>
 
+    <div class="list-area" id="list-container"></div>
+
+    <div class="footer-stats">
+        <div>總金額合計</div>
+        <div class="total-amount">NT$ <span id="grand-total">0</span></div>
+    </div>
+
+    <div class="brand-footer">
+        Google Gemini 祝您春節愉快 Power by Gemini
+    </div>
 </div>
 
 <script type="module">
     // ------------------------------------------------------------------
-    // ✅ 已植入您的 Firebase 設定
+    // ⚠️⚠️⚠️ 請在此處填入您的 Firebase 設定 ⚠️⚠️⚠️
+    // 1. 前往 https://console.firebase.google.com/
+    // 2. 新增專案 -> 新增 Web 應用程式 (</>)
+    // 3. 複製 firebaseConfig 並取代下方的內容
+    // 4. 在控制台開啟 "Authentication" -> "Sign-in method" -> 啟用 Google
+    // 5. 在控制台開啟 "Firestore Database" -> 建立資料庫 -> 選擇 "Start in test mode" (測試模式)
+    // ------------------------------------------------------------------
     const firebaseConfig = {
-      apiKey: "AIzaSyDG1TzLNmVLrRlFCLUIa9-a76fKHWcv6tc",
-      authDomain: "money-for-2026-object.firebaseapp.com",
-      projectId: "money-for-2026-object",
-      storageBucket: "money-for-2026-object.firebasestorage.app",
-      messagingSenderId: "245669241223",
-      appId: "1:245669241223:web:8cfaa1e3224748edc6f322",
-      measurementId: "G-VHY28DWN8N"
+        apiKey: "AIzaSyDG1TzLNmVLrRlFCLUIa9-a76fKHWcv6tc",
+        authDomain: "money-for-2026-object.firebaseapp.com",
+        projectId: "money-for-2026-object",
+        storageBucket: "money-for-2026-object.firebasestorage.app",
+        messagingSenderId: "245669241223",
+        appId: "G-VHY28DWN8N"
     };
     // ------------------------------------------------------------------
 
@@ -343,11 +343,18 @@
     import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
     import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
-    // 初始化 Firebase
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const isFirebaseReady = true;
+    // 初始化 Firebase (如果配置未填寫，避免報錯讓頁面至少能跑本地版)
+    let app, auth, db, userRef;
+    let isFirebaseReady = false;
+
+    if (firebaseConfig.apiKey !== "YOUR_API_KEY_HERE") {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        isFirebaseReady = true;
+    } else {
+        console.warn("Firebase 未設定，僅使用本機模式。請編輯程式碼填入 firebaseConfig。");
+    }
 
     // --- 全域變數 ---
     let envelopes = JSON.parse(localStorage.getItem('geminiRedEnvelopes_v7')) || [];
@@ -386,6 +393,8 @@
         { label: "其他", type: 'other', weight: 99 }
     ];
 
+    // --- UI 渲染邏輯 (掛載到 window 以便 HTML onclick 使用) ---
+
     window.onload = () => {
         if (envelopes.length === 0) window.addNewRow();
         window.renderList();
@@ -419,7 +428,7 @@
             }
         }
         
-        saveData();
+        saveData(); // 儲存 (包含觸發雲端同步)
 
         if (field === 'amount') {
             calculateAndShowTotal(); 
@@ -464,6 +473,7 @@
         }
     }
 
+    // --- 排序與拖曳 ---
     window.moveItem = function(index, direction) {
         if (document.getElementById('sortType').value !== 'custom') {
             alert('請切換至「自訂排序」模式才能手動調整順序。');
@@ -497,6 +507,7 @@
         saveAndRender();
     }
 
+    // --- 檔案匯出入 ---
     window.exportBackup = function() {
         const dataStr = JSON.stringify(envelopes, null, 2);
         const blob = new Blob([dataStr], { type: "application/json" });
@@ -521,7 +532,7 @@
                 if (Array.isArray(importedData)) {
                     if (confirm(`準備載入 ${importedData.length} 筆資料。\n這將覆蓋現有資料，確定嗎？`)) {
                         envelopes = importedData;
-                        saveAndRender();
+                        saveAndRender(); // 這裡也會觸發雲端同步
                         alert("資料載入成功！");
                     }
                 } else {
@@ -541,6 +552,7 @@
         element.style.boxShadow = 'none';
         element.style.border = 'none';
         
+        // 隱藏登入區塊
         const loginBtn = document.getElementById('btn-login');
         const statusArea = document.getElementById('user-status-area');
         if(loginBtn) loginBtn.style.display = 'none';
@@ -561,6 +573,8 @@
             if(statusArea && currentUser) statusArea.style.display = 'flex';
         });
     }
+
+    // --- 儲存與渲染核心 ---
 
     function calculateAndShowTotal() {
         const total = envelopes.reduce((sum, e) => sum + (parseInt(e.amount) || 0), 0);
@@ -658,9 +672,13 @@
         }
     }
 
+    // --- 資料儲存 (本地 + 雲端) ---
     async function saveData() {
+        // 1. 存本地
         localStorage.setItem('geminiRedEnvelopes_v7', JSON.stringify(envelopes));
-        if (currentUser) {
+        
+        // 2. 存雲端 (如果已登入)
+        if (isFirebaseReady && currentUser) {
             updateCloudStatus('syncing', '同步中...');
             try {
                 await setDoc(doc(db, "users", currentUser.uid), {
@@ -684,59 +702,73 @@
         const dot = document.getElementById('cloud-dot');
         const txt = document.getElementById('cloud-text');
         txt.textContent = text;
-        dot.className = 'status-dot';
+        dot.className = 'status-dot'; // reset
         if (status === 'online') dot.classList.add('online');
         if (status === 'syncing') dot.classList.add('syncing');
     }
 
-    // Firebase Auth
-    const provider = new GoogleAuthProvider();
-    document.getElementById('btn-login').addEventListener('click', () => {
-        signInWithPopup(auth, provider).catch((error) => {
-            alert("登入失敗: " + error.message + "\n請確認 Firebase 設定正確且已加入授權網域。");
+    // --- Firebase Auth 邏輯 ---
+    if (isFirebaseReady) {
+        const provider = new GoogleAuthProvider();
+
+        // 登入按鈕
+        document.getElementById('btn-login').addEventListener('click', () => {
+            signInWithPopup(auth, provider).catch((error) => {
+                alert("登入失敗: " + error.message + "\n請確認您已設定 Firebase 並且不是直接開啟 html 檔案 (file://)");
+            });
         });
-    });
 
-    document.getElementById('btn-logout').addEventListener('click', () => {
-        signOut(auth).then(() => { location.reload(); });
-    });
+        // 登出按鈕
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            signOut(auth).then(() => {
+                location.reload(); // 登出後重新整理最乾淨
+            });
+        });
 
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            currentUser = user;
-            document.getElementById('btn-login').style.display = 'none';
-            document.getElementById('user-status-area').classList.remove('hidden');
-            document.getElementById('user-img').src = user.photoURL;
-            document.getElementById('user-name').textContent = user.displayName;
-            updateCloudStatus('syncing', '讀取雲端...');
+        // 監聽登入狀態
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                // UI 切換
+                document.getElementById('btn-login').style.display = 'none';
+                document.getElementById('user-status-area').classList.remove('hidden');
+                document.getElementById('user-img').src = user.photoURL;
+                document.getElementById('user-name').textContent = user.displayName;
+                updateCloudStatus('syncing', '讀取雲端...');
 
-            const docRef = doc(db, "users", user.uid);
-            const docSnap = await getDoc(docRef);
+                // 讀取雲端資料
+                const docRef = doc(db, "users", user.uid);
+                const docSnap = await getDoc(docRef);
 
-            if (docSnap.exists()) {
-                const cloudData = JSON.parse(docSnap.data().data);
-                if (envelopes.length <= 1 && envelopes[0].amount === 0) {
-                    envelopes = cloudData;
-                    saveAndRender();
-                    updateCloudStatus('online', '已載入雲端紀錄');
-                } else {
-                    if(confirm('發現雲端有備份資料，是否要下載並覆蓋目前的畫面？')) {
+                if (docSnap.exists()) {
+                    const cloudData = JSON.parse(docSnap.data().data);
+                    // 簡單衝突處理：雲端有資料就詢問是否覆蓋
+                    // 這裡為了體驗順暢，如果本地是空的，直接載入；如果本地有資料，詢問使用者
+                    if (envelopes.length <= 1 && envelopes[0].amount === 0) {
                         envelopes = cloudData;
                         saveAndRender();
-                        updateCloudStatus('online', '已從雲端還原');
+                        updateCloudStatus('online', '已載入雲端紀錄');
                     } else {
-                        updateCloudStatus('online', '使用本機資料');
+                        if(confirm('發現雲端有備份資料，是否要下載並覆蓋目前的畫面？')) {
+                            envelopes = cloudData;
+                            saveAndRender();
+                            updateCloudStatus('online', '已從雲端還原');
+                        } else {
+                            updateCloudStatus('online', '使用本機資料');
+                        }
                     }
+                } else {
+                    updateCloudStatus('online', '雲端尚無資料');
+                    // 自動將本地資料上傳
+                    saveData();
                 }
+
             } else {
-                updateCloudStatus('online', '雲端尚無資料');
-                saveData();
+                currentUser = null;
+                updateCloudStatus('offline', '未登入');
             }
-        } else {
-            currentUser = null;
-            updateCloudStatus('offline', '未登入');
-        }
-    });
+        });
+    }
 </script>
 
 </body>
